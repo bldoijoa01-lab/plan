@@ -359,6 +359,35 @@ export function renderHome(state) {
     .slice(0, 6);
 
   return `
+    <section class="editorial-hero" style="background-image:url('./assets/hero-editorial.jpg')">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-axis" aria-hidden="true"></div>
+      <div class="editorial-hero-inner">
+        <div class="editorial-hero-meta">
+          <span>STUDY ARCHITECTURE · ${esc(lab(REAL))}</span>
+          <span>TODAY ${fmt(doneP)} / ${fmt(totP)}P</span>
+        </div>
+        <div class="editorial-hero-body">
+          <h1 class="editorial-hero-title">고요하게 집중하는 하루</h1>
+          <p class="editorial-hero-sub"><em>Architecture of daily focus</em> — 오늘 목표 ${pct}% 진행 중 · 남은 할 일 ${remainCnt}건${
+            od.length ? ` · 이월 대기 ${od.length}건` : ''
+          }</p>
+        </div>
+        <div class="editorial-hero-foot">
+          <div class="editorial-hero-metric">
+            <span class="editorial-hero-num">${pct}%</span>
+            <div class="editorial-hero-track"><i style="width:${Math.min(100, pct)}%"></i></div>
+          </div>
+          <div class="editorial-hero-actions">
+            <button type="button" class="ed-pill ed-pill-solid" data-act="goto" data-d="${esc(REAL)}" data-v2="today">오늘 학습 들어가기 →</button>
+            <button type="button" class="ed-pill" data-v="week">주간 현황</button>
+            <button type="button" class="ed-pill" data-v="all">월간 캘린더</button>
+            <button type="button" class="ed-pill ed-pill-tan" data-act="close">오늘 마무리</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="home-top-grid">
       <div class="card home-hero">
         <div class="home-hero-top">
