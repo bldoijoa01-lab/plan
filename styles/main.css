@@ -47,7 +47,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
   --sh-hover: none;
-  --font-serif: 'Noto Serif KR', 'Gowun Batang', 'Instrument Serif', Georgia, serif;
+  --font-display: 'Inter Tight', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+  --font-serif: var(--font-display);
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -3431,9 +3432,10 @@ nav button:active,
 }
 
 .brand-text strong {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 .brand-text small {
@@ -3790,19 +3792,65 @@ h3,
 .card > .row > b,
 .card > b,
 .subj {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .datebar b {
-  font-size: 19px;
-  font-weight: 600;
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.hero-title {
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.card-title,
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.card-title-md,
+.card > .row > b,
+.card > b {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.card-title-sm {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subj-head {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--div);
 }
 
 .subj {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.card {
+  padding: 20px 22px;
+}
+
+.home-kpi b {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 /* Cinematic Architectural Editorial Hero (Home) */
@@ -3873,11 +3921,11 @@ h3,
 
 .editorial-hero-title {
   margin: 0 0 10px;
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 4.4vw, 52px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   color: #eae6de;
   text-shadow: 0 2px 24px rgba(11, 11, 10, 0.55);
 }
@@ -3891,11 +3939,12 @@ h3,
 }
 
 .editorial-hero-sub em {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-size: 1.22em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.05em;
   color: #e6c9a3;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .editorial-hero-foot {
@@ -3916,11 +3965,11 @@ h3,
 }
 
 .editorial-hero-num {
-  font-family: var(--font-mono);
-  font-size: clamp(28px, 3.2vw, 40px);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 54px);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   color: #eae6de;
   font-variant-numeric: tabular-nums;
 }
