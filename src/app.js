@@ -3,7 +3,7 @@ import {
   addMonth,
   lab,
   todayKst,
-} from './core/date.js?v=20261129-02';
+} from './core/date.js?v=20261129-03';
 import {
   BNAME,
   BOOKS,
@@ -16,24 +16,24 @@ import {
   parseUnits,
   planDates,
   splitRangeUpTo,
-} from './core/units.js?v=20261129-02';
+} from './core/units.js?v=20261129-03';
 import {
   applyAutoCarry,
   applyClosePlan,
   movePlanItem,
   movePlanSlice,
-} from './core/carry.js?v=20261129-02';
+} from './core/carry.js?v=20261129-03';
 import {
   applyMatrixUndo,
   moveMatrixItemManual,
   resetMatrixItemToAuto,
   resolveMatrixRules,
-} from './core/matrix.js?v=20261129-02';
+} from './core/matrix.js?v=20261129-03';
 import {
   normalizeHubState,
   toggleHubStar,
-} from './core/hub.js?v=20261129-02';
-import { esc } from './core/html.js?v=20261129-02';
+} from './core/hub.js?v=20261129-03';
+import { detectAppUpdate, esc } from './core/html.js?v=20261129-03';
 import {
   buildCalendarEmbedUrl,
   createStore,
@@ -43,13 +43,13 @@ import {
   getToken,
   mergeConfig,
   setToken,
-} from './services/store.js?v=20261129-02';
+} from './services/store.js?v=20261129-03';
 import {
   connectGcal,
   disconnectGcal,
   fetchGcalMonth,
   isGcalConnected,
-} from './services/gcal.js?v=20261129-02';
+} from './services/gcal.js?v=20261129-03';
 import {
   renderAll,
   renderBookModal,
@@ -60,9 +60,9 @@ import {
   renderSettings,
   renderToday,
   renderWeek,
-} from './views/schedule.js?v=20261129-02';
-import { detectBookmarkKind, renderHub } from './views/hub.js?v=20261129-02';
-import { renderMatrix } from './views/matrix.js?v=20261129-02';
+} from './views/schedule.js?v=20261129-03';
+import { detectBookmarkKind, renderHub } from './views/hub.js?v=20261129-03';
+import { renderMatrix } from './views/matrix.js?v=20261129-03';
 
 const $ = (s) => document.querySelector(s);
 
@@ -227,6 +227,17 @@ let lastSyncKey = '';
 let lastAuditKey = '';
 let dismissedAuditSig = '';
 let latestAuditSig = '';
+
+const CURRENT_APP_VERSION = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+let availableUpdateVersion = '';
+let dismissedUpdateVersion = '';
+let lastUpdateCheckAt = 0;
 
 const state = {
   REAL: todayKst(),
@@ -473,6 +484,49 @@ function renderAuditBanner() {
       </div>
     </div>
   `;
+}
+
+function renderUpdateBanner() {
+  const el = $('#update-banner');
+  if (!el) return;
+  if (!availableUpdateVersion || availableUpdateVersion === dismissedUpdateVersion) {
+    el.innerHTML = '';
+    el.className = 'sync-banner-slot';
+    return;
+  }
+  el.className = 'sync-banner-slot active';
+  el.innerHTML = `
+    <div class="sync-banner" role="status">
+      <div class="sync-banner-msg">
+        <b>✨ 새 업데이트가 있어요</b>
+        <span>최신 변경사항을 적용하려면 페이지를 새로고침해 주세요.</span>
+      </div>
+      <div class="sync-banner-btns">
+        <button type="button" class="btn sm pri" data-act="app-reload">새로고침</button>
+        <button type="button" class="btn sm" data-act="update-dismiss">나중에</button>
+      </div>
+    </div>
+  `;
+}
+
+async function checkForAppUpdate(force = false) {
+  if (!CURRENT_APP_VERSION || typeof fetch !== 'function') return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  const now = Date.now();
+  if (!force && now - lastUpdateCheckAt < 60000) return;
+  lastUpdateCheckAt = now;
+  try {
+    const res = await fetch(`./index.html?_=${now}`, { cache: 'no-store' });
+    if (!res || !res.ok) return;
+    const html = await res.text();
+    const { hasUpdate, remoteVersion } = detectAppUpdate(CURRENT_APP_VERSION, html);
+    if (hasUpdate && remoteVersion !== availableUpdateVersion) {
+      availableUpdateVersion = remoteVersion;
+      renderUpdateBanner();
+    }
+  } catch {
+    // ignore transient update check errors
+  }
 }
 
 function renderAuthCard() {
@@ -1266,6 +1320,13 @@ function handleClick(e) {
   } else if (a === 'audit-dismiss') {
     dismissedAuditSig = latestAuditSig;
     renderAuditBanner();
+  } else if (a === 'app-reload') {
+    if (typeof window !== 'undefined' && window.location) {
+      window.location.reload();
+    }
+  } else if (a === 'update-dismiss') {
+    dismissedUpdateVersion = availableUpdateVersion;
+    renderUpdateBanner();
   } else if (a === 'cmode') {
     state.closeMode = t.dataset.m;
     render();
@@ -2194,8 +2255,15 @@ if (typeof document !== 'undefined') {
         if (state.ready) runAutoCarryOnBoot();
         render();
       }
+      checkForAppUpdate(false);
     }
   });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('focus', () => checkForAppUpdate(false));
+  setInterval(() => checkForAppUpdate(false), 5 * 60 * 1000);
+  setTimeout(() => checkForAppUpdate(true), 15000);
 }
 
 boot();

@@ -54,7 +54,7 @@ import {
   parseOneNotePageHtml,
   planBidirectionalSync,
 } from '../src/core/onenote.js';
-import { safeUrl } from '../src/core/html.js';
+import { safeUrl, extractAppVersionFromHtml, detectAppUpdate } from '../src/core/html.js';
 import {
   renderAll,
   renderBookModal,
@@ -1040,4 +1040,17 @@ test('renderHome and renderToday allow checking yesterday overdue items directly
   assert.match(todayHtml, /data-act="tog" data-d="2026-11-17" data-id="y1"/);
   assert.match(todayHtml, /어제 날짜로/);
   assert.match(todayHtml, /data-act="askok"/);
+});
+
+test('extractAppVersionFromHtml and detectAppUpdate detect new deployed app versions', () => {
+  const html = '<script type="module" src="./src/app.js?v=20261129-03"></script>';
+  assert.equal(extractAppVersionFromHtml(html), '20261129-03');
+  assert.deepEqual(detectAppUpdate('20261129-02', html), {
+    hasUpdate: true,
+    remoteVersion: '20261129-03',
+  });
+  assert.deepEqual(detectAppUpdate('20261129-03', html), {
+    hasUpdate: false,
+    remoteVersion: '20261129-03',
+  });
 });
