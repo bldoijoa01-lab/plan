@@ -393,6 +393,7 @@ export function renderHome(state) {
       </div>
     </section>
 
+    <div class="sec-head"><span class="sh-no">01</span><span class="sh-en">Today</span><i></i><span class="sh-ko">오늘의 집중</span></div>
     <div class="home-top-grid">
       <div class="card home-hero">
         <div class="home-hero-top">
@@ -493,6 +494,7 @@ export function renderHome(state) {
       </div>
     </div>
 
+    <div class="sec-head"><span class="sh-no">02</span><span class="sh-en">Queue</span><i></i><span class="sh-ko">지금 할 일 · 진행 현황 · 이월</span></div>
     <div class="home-grid">
       <div class="card glass-tint-coral">
         <div class="row wrap-row">

@@ -182,6 +182,33 @@ function mountBand(appEl) {
   document.body.classList.toggle('has-band', Boolean(el));
 }
 
+// 스크롤하면 카드가 천천히 떠오르며 나타나도록 (뷰가 바뀐 첫 렌더에서만)
+let revealKey = '';
+let revealIO = null;
+function setupReveal(appEl) {
+  const key = `${state.sec}/${state.view}`;
+  if (key === revealKey) return;
+  revealKey = key;
+  if (revealIO) revealIO.disconnect();
+  if (reduceMotion() || typeof IntersectionObserver !== 'function') return;
+  const targets = appEl.querySelectorAll('.sec-head, .card, .home-kpi-strip, .home-ddays');
+  revealIO = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('rv-in');
+        revealIO.unobserve(en.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+  );
+  targets.forEach((el, i) => {
+    el.classList.add('rv');
+    el.style.setProperty('--rv-d', `${Math.min(i % 4, 3) * 70}ms`);
+    revealIO.observe(el);
+  });
+}
+
 let trackedPills = [];
 function syncPill(box, activeBtn) {
   if (!box || !activeBtn) return;
@@ -892,6 +919,7 @@ function render(opts = {}) {
 
   if (state.view !== 'home') appEl.insertAdjacentHTML('afterbegin', renderPageBand());
   mountBand(appEl);
+  setupReveal(appEl);
 
   if (opts.motion) {
     triggerViewTransition(appEl, opts.motion);
@@ -1128,6 +1156,11 @@ function handleClick(e) {
       const after = bar.getBoundingClientRect().top;
       if (Math.abs(after - before) > 1) window.scrollBy(0, after - before);
     }
+    return;
+  }
+
+  if (t.dataset.act === 'totop') {
+    window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
     return;
   }
 
