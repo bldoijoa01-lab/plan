@@ -1971,6 +1971,37 @@ function handleChange(e) {
     const id = t.dataset.id;
     const d = t.dataset.d;
     if (src === 'plan') {
+      // 홈/매트릭스에서도 범위형 항목은 "여기까지" 부분 완료를 지원
+      const target = t.checked ? findItem(d, id) : null;
+      if (target && !target.done && PB.has(target.b) && target.n > 1 && parseUnits(target)) {
+        const u = parseUnits(target);
+        const sm = u[Math.min(1, u.length - 1)];
+        const ex = sm ? `${sm.p}${sm.n}${sm.s || ''}` : '';
+        const v = window.prompt(
+          `마지막으로 푼 번호를 적어 주세요 (예: ${ex}).\n비워 두고 확인하면 전부 완료, 취소하면 체크를 되돌려요.`,
+          ''
+        );
+        if (v === null) {
+          render();
+          return;
+        }
+        if (v.trim()) {
+          const res = splitRangeUpTo(target, v, effectiveDoneDate(d));
+          if (!res.ok) {
+            window.alert(res.error);
+            render();
+            return;
+          }
+          updatePlanDate(d, (list) => {
+            const idx = list.findIndex((x) => x.id === id);
+            if (idx < 0) return list;
+            list.splice(idx, 1, ...res.items);
+            return list;
+          });
+          render();
+          return;
+        }
+      }
       updatePlanDate(d, (list) =>
         list.map((x) => {
           if (x.id !== id) return x;
