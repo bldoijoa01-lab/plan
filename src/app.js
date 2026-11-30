@@ -141,6 +141,38 @@ const reduceMotion = () =>
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
+const BAND_RATIO = { home: 2.85, study: 3.2, schedule: 4.96, settings: 4.61 };
+const BAND_WORD = { home: 'HOME', study: 'STUDY', schedule: 'SCHEDULE', settings: 'SETTINGS' };
+function renderPageBand() {
+  const meta = NAV_SECTIONS[state.sec] || NAV_SECTIONS.home;
+  const keys = Object.keys(NAV_SECTIONS);
+  const idx = String(keys.indexOf(state.sec) + 1).padStart(2, '0');
+  const total = String(keys.length).padStart(2, '0');
+  const sub = (meta.items.find(([k]) => k === state.view) || [])[1] || '';
+  return `
+    <section class="page-band" data-sec="${esc(state.sec)}" aria-label="${esc(meta.title)}">
+      <div class="page-band-scrim" aria-hidden="true"></div>
+      <div class="page-band-inner">
+        <div class="pb-top"><span>${idx} / ${total} · ${esc(BAND_WORD[state.sec] || '')}</span><span>${esc(sub)}</span></div>
+        <div class="pb-bottom">
+          <h2 class="pb-title">${esc(meta.title)}</h2>
+          <p class="pb-desc">${esc(meta.desc)}</p>
+        </div>
+        <div class="pb-word" style="--r:${BAND_RATIO[state.sec] || 3}" aria-hidden="true">${esc(BAND_WORD[state.sec] || '')}</div>
+      </div>
+    </section>`;
+}
+
+// 사진 밴드(히어로)는 헤더 위로 겹쳐 보이도록 #band 슬롯으로 옮긴다.
+function mountBand(appEl) {
+  const slot = $('#band');
+  if (!slot) return;
+  const el = appEl && appEl.querySelector(':scope > .editorial-hero, :scope > .page-band');
+  if (el) slot.replaceChildren(el);
+  else slot.replaceChildren();
+  document.body.classList.toggle('has-band', Boolean(el));
+}
+
 let trackedPills = [];
 function syncPill(box, activeBtn) {
   if (!box || !activeBtn) return;
@@ -820,6 +852,7 @@ function render(opts = {}) {
 
   if (state.authNeeded) {
     appEl.innerHTML = renderAuthCard();
+    mountBand(appEl);
     if (opts.motion) triggerViewTransition(appEl, opts.motion);
     setTimeout(() => {
       const inp = $('#tok-in');
@@ -847,6 +880,9 @@ function render(opts = {}) {
   else if (state.view === 'set-sync')
     appEl.innerHTML = renderSettings({ ...state, settingsSection: 'sync' });
   else appEl.innerHTML = renderSettings(state);
+
+  if (state.view !== 'home') appEl.insertAdjacentHTML('afterbegin', renderPageBand());
+  mountBand(appEl);
 
   if (opts.motion) {
     triggerViewTransition(appEl, opts.motion);

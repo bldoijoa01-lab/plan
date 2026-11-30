@@ -359,32 +359,37 @@ export function renderHome(state) {
     .slice(0, 6);
 
   return `
-    <section class="editorial-hero" style="background-image:url('./assets/hero-editorial.jpg')">
+    <section class="editorial-hero" aria-label="오늘의 집중">
       <div class="editorial-hero-scrim" aria-hidden="true"></div>
-      <div class="editorial-hero-axis" aria-hidden="true"></div>
       <div class="editorial-hero-inner">
-        <div class="editorial-hero-meta">
-          <span>STUDY ARCHITECTURE · ${esc(lab(REAL))}</span>
-          <span>TODAY ${fmt(doneP)} / ${fmt(totP)}P</span>
-        </div>
-        <div class="editorial-hero-body">
-          <h1 class="editorial-hero-title">고요하게 집중하는 하루</h1>
-          <p class="editorial-hero-sub"><em>Architecture of daily focus</em> — 오늘 목표 ${pct}% 진행 중 · 남은 할 일 ${remainCnt}건${
-            od.length ? ` · 이월 대기 ${od.length}건` : ''
-          }</p>
-        </div>
-        <div class="editorial-hero-foot">
-          <div class="editorial-hero-metric">
-            <span class="editorial-hero-num">${pct}%</span>
-            <div class="editorial-hero-track"><i style="width:${Math.min(100, pct)}%"></i></div>
+        <div class="eh-top">
+          <div class="eh-col">
+            <span>STUDY PLAN</span>
+            <span class="eh-dim">${esc(lab(REAL))}</span>
           </div>
-          <div class="editorial-hero-actions">
-            <button type="button" class="ed-pill ed-pill-solid" data-act="goto" data-d="${esc(REAL)}" data-v2="today">오늘 학습 들어가기 →</button>
-            <button type="button" class="ed-pill" data-v="week">주간 현황</button>
-            <button type="button" class="ed-pill" data-v="all">월간 캘린더</button>
-            <button type="button" class="ed-pill ed-pill-tan" data-act="close">오늘 마무리</button>
+          <h1 class="eh-serif">Architecture<br>of daily focus.</h1>
+          <p class="eh-lede">오늘 목표 ${pct}% 진행 중 — 남은 할 일 ${remainCnt}건${
+            od.length ? `, 이월 대기 ${od.length}건` : ''
+          }.<br>고요하게 집중하는 하루를 설계합니다.</p>
+          <div class="eh-links">
+            <button type="button" class="eh-link" data-act="goto" data-d="${esc(REAL)}" data-v2="today">오늘 학습 들어가기</button>
+            <button type="button" class="eh-link" data-v="week">주간 현황</button>
+            <button type="button" class="eh-link" data-v="all">월간 캘린더</button>
+            <button type="button" class="eh-link" data-act="close">오늘 마무리</button>
+          </div>
+          <div class="eh-col eh-right">
+            <span>NOW: ${pct}%</span>
+            <span class="eh-dim">TODAY ${fmt(doneP)} / ${fmt(totP)}P</span>
           </div>
         </div>
+        <div class="eh-mid">
+          <div class="eh-col">
+            <span>${remainCnt} TASKS LEFT</span>
+            <span>${od.length} CARRIED OVER</span>
+          </div>
+          <div class="eh-col eh-track"><i style="width:${Math.min(100, pct)}%"></i></div>
+        </div>
+        <div class="eh-wordmark" style="--r:3.2" aria-hidden="true">STUDY</div>
       </div>
     </section>
 
