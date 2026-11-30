@@ -163,6 +163,15 @@ function renderPageBand() {
     </section>`;
 }
 
+// 상단 탭 전환 시 사진 밴드·워드마크가 끊기지 않고 이어서 변형되도록 View Transition 사용
+function withTransition(update) {
+  if (typeof document.startViewTransition !== 'function' || reduceMotion()) {
+    update();
+    return;
+  }
+  document.startViewTransition(update);
+}
+
 // 사진 밴드(히어로)는 헤더 위로 겹쳐 보이도록 #band 슬롯으로 옮긴다.
 function mountBand(appEl) {
   const slot = $('#band');
@@ -1091,7 +1100,10 @@ function handleClick(e) {
     closeBookModal();
     closeCalModal();
     closeMoveModal();
-    render({ motion });
+    withTransition(() => {
+      render({ motion: 'soft' });
+      window.scrollTo(0, 0);
+    });
     return;
   }
 

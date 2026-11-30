@@ -5015,3 +5015,54 @@ strong {
 .eh-lede {
   font-size: clamp(16px, 1.35vw, 20px);
 }
+
+/* ---- Continuous top-tab transition (View Transitions API) ---- */
+.editorial-hero,
+.page-band {
+  view-transition-name: band;
+}
+.eh-wordmark,
+.pb-word {
+  view-transition-name: wordmark;
+}
+#app > :not(.editorial-hero):not(.page-band) {
+  animation: none;
+}
+::view-transition-group(band),
+::view-transition-group(wordmark) {
+  animation-duration: 0.85s;
+  animation-timing-function: var(--ease-q);
+}
+::view-transition-old(band),
+::view-transition-new(band),
+::view-transition-old(wordmark),
+::view-transition-new(wordmark) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.85s;
+  animation-timing-function: var(--ease-q);
+}
+::view-transition-old(root) {
+  animation: 0.25s ease both vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.5s var(--ease-q) 0.15s both vt-in;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+body.has-band .app-header {
+  view-transition-name: app-header;
+}
+::view-transition-group(app-header) {
+  animation-duration: 0s;
+}
+::view-transition-old(app-header) {
+  display: none;
+}
+::view-transition-new(app-header) {
+  animation: none;
+}
