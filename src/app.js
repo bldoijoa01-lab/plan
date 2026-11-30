@@ -209,6 +209,26 @@ function setupReveal(appEl) {
   });
 }
 
+const VIEW_HEAD = {
+  today: ['Today', '오늘 학습'],
+  week: ['Week', '주간 현황'],
+  books: ['Books', '교재 · 기록 분석'],
+  all: ['Calendar', '월간 캘린더'],
+  matrix: ['Matrix', '아이젠하워 매트릭스'],
+  hub: ['Hub', '캘린더 · 문서 허브'],
+  set: ['Rules', '학습 · 부하 규칙'],
+  'set-matrix': ['Matrix', 'D-day · 매트릭스 규칙'],
+  'set-sync': ['Sync', '연동 · 백업 관리'],
+};
+function mountSecHead(appEl) {
+  const h = VIEW_HEAD[state.view];
+  if (!h || !appEl) return;
+  appEl.insertAdjacentHTML(
+    'afterbegin',
+    `<div class="sec-head"><span class="sh-no">01</span><span class="sh-en">${esc(h[0])}</span><i></i><span class="sh-ko">${esc(h[1])}</span></div>`
+  );
+}
+
 let trackedPills = [];
 function syncPill(box, activeBtn) {
   if (!box || !activeBtn) return;
@@ -919,6 +939,7 @@ function render(opts = {}) {
 
   if (state.view !== 'home') appEl.insertAdjacentHTML('afterbegin', renderPageBand());
   mountBand(appEl);
+  mountSecHead(appEl);
   setupReveal(appEl);
 
   if (opts.motion) {

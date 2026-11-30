@@ -1353,8 +1353,9 @@ function bookSummaryOrDetailHtml(plans, cfg, selB) {
   return `
     <div class="card">
       <div class="row">
-        <b class="card-title-sm">교재별 (이름을 누르면 진도 팝업, 필터 버튼으로 달력 보기)</b>
+        <b class="card-title-sm">교재별 진도</b>
       </div>
+      <div class="note" style="margin:2px 0 10px">이름을 누르면 진도 팝업, 필터 버튼으로 달력 보기</div>
       <table class="tbl">
         <tr><th>교재</th><th>진도율</th><th class="r">완료/계획</th><th class="r">남은 P</th><th class="r">선택</th></tr>
         ${Object.keys(r)

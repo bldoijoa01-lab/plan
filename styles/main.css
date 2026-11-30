@@ -5324,3 +5324,76 @@ body {
 .wrap {
   padding-bottom: 0;
 }
+
+/* ==========================================================================
+   Refinement pass 3 — calendar, date bar, side tables
+   ========================================================================== */
+
+/* Date bar: large light numerals instead of a heavy tinted card */
+.today-main > .card:first-child {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.datebar b {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(26px, 2.8vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+/* Calendar grid */
+.cal .h {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding-bottom: 6px;
+}
+.cc {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  transition: background-color 0.35s var(--ease-q), border-color 0.35s var(--ease-q);
+}
+.cc:hover {
+  background: var(--acc-soft);
+  border-color: var(--acc-tan);
+}
+.cc.td {
+  border-color: var(--acc-tan);
+  background: var(--acc-soft);
+  box-shadow: none;
+}
+.cc .dn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.cc.td .dn > span:first-child {
+  color: var(--acc-tan);
+  font-weight: 600;
+}
+
+/* Google calendar integration strip */
+.gcal-bar,
+.gcal-setup {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+}
+
+/* Side tables */
+.all-side .card-title-md,
+.all-side .card-title-sm {
+  font-size: 15px;
+  line-height: 1.5;
+}
+th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
