@@ -4946,7 +4946,7 @@ body.has-band .app-header {
 
 /* ---- Korean typography: lighter, calmer ---- */
 :root {
-  --font-serif-ko: 'Instrument Serif', 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif;
+  --font-serif-ko: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 body {
   font-weight: 400;
@@ -4992,4 +4992,26 @@ strong {
 }
 .pb-desc {
   font-weight: 300;
+}
+
+/* ---- Gothic tuning: clean sans for Korean display lines ---- */
+.pb-title,
+.eh-lede {
+  font-family: var(--font-serif-ko);
+  letter-spacing: -0.012em !important;
+}
+.pb-title {
+  font-weight: 500;
+  line-height: 1.22;
+  font-size: clamp(30px, 3.8vw, 56px);
+}
+.eh-lede {
+  font-weight: 400;
+  line-height: 1.7;
+}
+.pb-desc {
+  font-weight: 400;
+}
+.eh-lede {
+  font-size: clamp(16px, 1.35vw, 20px);
 }
