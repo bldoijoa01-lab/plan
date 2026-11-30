@@ -1108,7 +1108,14 @@ function handleClick(e) {
     closeBookModal();
     closeCalModal();
     closeMoveModal();
+    // 서브메뉴 클릭 시 밴드 높이가 달라져도 메뉴가 화면에서 같은 자리에 머물도록 보정
+    const bar = t.closest('#nav') ? $('#subnav-bar') : null;
+    const before = bar ? bar.getBoundingClientRect().top : null;
     render({ motion });
+    if (bar && before !== null) {
+      const after = bar.getBoundingClientRect().top;
+      if (Math.abs(after - before) > 1) window.scrollBy(0, after - before);
+    }
     return;
   }
 

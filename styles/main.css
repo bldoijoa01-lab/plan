@@ -260,7 +260,7 @@ body {
   line-height: 1.15;
 }
 .brand-text strong {
-  font: 400 18px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 18px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   letter-spacing: -0.02em;
 }
 .brand-text small {
@@ -317,7 +317,7 @@ body {
 }
 .head-dd-chip em {
   font-style: normal;
-  font-family: 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font-family: 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   color: var(--acc);
 }
 
@@ -353,7 +353,7 @@ body {
   border: 0;
   background: transparent;
   color: var(--ink2);
-  font: 12px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 12px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   padding: 4px 10px;
   cursor: pointer;
 }
@@ -410,7 +410,7 @@ nav {
   border-radius: 11px;
   background: var(--acc-grad);
   color: #ffffff;
-  font: 400 13px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 13px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   box-shadow: 0 4px 12px rgba(236, 72, 153, 0.24);
   white-space: nowrap;
   flex: none;
@@ -451,7 +451,7 @@ nav button {
   color: var(--ink2);
   padding: 7px 13px;
   border-radius: 11px;
-  font-family: 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font-family: 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   font-size: 14px;
   cursor: pointer;
   transition: background-color 0.22s var(--ease), color 0.22s var(--ease),
@@ -526,7 +526,7 @@ nav[data-pill='ready'] button.on:hover {
   color: var(--mute);
 }
 .ddc b {
-  font: 400 26px/1.2 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 26px/1.2 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   color: var(--acc);
 }
 .ddc-1 b {
@@ -590,7 +590,7 @@ nav[data-pill='ready'] button.on:hover {
   color: var(--ink2);
   padding: 7px 14px;
   border-radius: 12px;
-  font-family: 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font-family: 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   font-size: 14px;
   cursor: pointer;
   transition: transform 0.2s var(--spring), background-color 0.24s var(--ease),
@@ -716,7 +716,7 @@ nav[data-pill='ready'] button.on:hover {
   padding: 2px 10px;
 }
 .hero-title {
-  font: 400 23px/1.25 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 23px/1.25 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   margin: 6px 0 3px;
 }
 .hero-title b {
@@ -861,7 +861,7 @@ nav[data-pill='ready'] button.on:hover {
   border: 1px solid var(--line);
   color: var(--ink);
   text-decoration: none;
-  font: 400 13px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 13px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   transition: transform 0.2s var(--spring), border-color 0.22s var(--ease),
     box-shadow 0.22s var(--ease);
 }
@@ -909,10 +909,10 @@ nav[data-pill='ready'] button.on:hover {
 }
 
 .card-title {
-  font: 400 17px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 17px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .card-title-md {
-  font: 400 15px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 15px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .card-title-sm {
   font-size: 14px;
@@ -941,7 +941,7 @@ nav[data-pill='ready'] button.on:hover {
   justify-content: space-between;
 }
 .datebar b {
-  font: 400 18px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 18px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 
 .gauge {
@@ -995,7 +995,7 @@ nav[data-pill='ready'] button.on:hover {
   flex: none;
 }
 .subj {
-  font: 400 14px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 14px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   color: var(--ink2);
   letter-spacing: 0.02em;
 }
@@ -1370,7 +1370,7 @@ table.tbl .btn {
   min-width: 0;
 }
 .bcol .num {
-  font: 400 15px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 15px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   margin-bottom: 4px;
   min-height: 22px;
   display: flex;
@@ -1504,7 +1504,7 @@ table.tbl .btn {
   background: var(--field);
 }
 .sum b {
-  font: 400 17px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 17px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .sum.warn {
   background: var(--warn-bg);
@@ -1529,7 +1529,7 @@ table.tbl .btn {
 }
 .sech b {
   color: var(--c);
-  font: 400 14px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 14px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .wrow {
   display: flex;
@@ -1567,7 +1567,7 @@ table.tbl .btn {
 }
 .big3 b {
   display: block;
-  font: 400 21px/1.2 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 21px/1.2 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   overflow-wrap: anywhere;
 }
 .big3 span {
@@ -1834,7 +1834,7 @@ table.tbl .btn {
   transform: translate3d(0, 12px, 0) scale(0.97);
 }
 .modal-title {
-  font: 400 19px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 19px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .modal-stats {
   display: grid;
@@ -1855,7 +1855,7 @@ table.tbl .btn {
   color: var(--mute);
 }
 .stat-pill b {
-  font: 400 16px/1.3 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 16px/1.3 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .modal-list {
   overflow-y: auto;
@@ -1966,7 +1966,7 @@ table.tbl .btn {
   font-size: 22px;
 }
 .hub-app-name {
-  font: 400 15px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 15px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .hub-app-sub {
   font-size: 11.5px;
@@ -2008,7 +2008,7 @@ table.tbl .btn {
   margin-top: 12px;
 }
 .hub-group-title {
-  font: 400 13px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 13px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   color: var(--mute);
   margin-bottom: 6px;
 }
@@ -2100,7 +2100,7 @@ table.tbl .btn {
   flex-wrap: wrap;
 }
 .hub-sec-head b {
-  font: 400 14.5px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 14.5px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
 }
 .hub-search-bar {
   display: flex;
@@ -2242,7 +2242,7 @@ table.tbl .btn {
   margin-bottom: 10px;
 }
 .mx-qhead b {
-  font: 400 17px 'Jua', 'Pretendard Variable', 'Noto Sans KR', sans-serif;
+  font: 400 17px 'Pretendard Variable', 'Noto Sans KR', sans-serif;
   margin-right: 6px;
 }
 .mx-list {
@@ -4913,4 +4913,83 @@ body.has-band .themesw button.on {
   .page-band-inner {
     padding-top: 215px;
   }
+}
+
+/* ---- Scroll performance ----
+   Cards sit on a flat background, so backdrop blur adds nothing visually
+   but forces a re-composite of every card on each scroll frame. */
+:root,
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  --blur: none;
+}
+.card,
+.ddc,
+.sync-banner,
+.home-hero,
+.site-header,
+.app-header,
+.subnav-bar,
+.top-nav,
+.sub-nav,
+.themesw,
+.ed-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.site-header {
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+}
+body.has-band .app-header {
+  background: none;
+}
+
+/* ---- Korean typography: lighter, calmer ---- */
+:root {
+  --font-serif-ko: 'Instrument Serif', 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif;
+}
+body {
+  font-weight: 400;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+b,
+strong {
+  font-weight: 600;
+}
+.card-title,
+.card-title-md,
+.card-title-sm,
+.brand-text strong,
+.modal-title {
+  font-weight: 500;
+}
+.home-kpi b,
+.ddc b,
+.editorial-hero-num {
+  font-weight: 600;
+}
+.top-nav button.on,
+.sub-nav button.on,
+.top-nav button[aria-current='page'],
+.sub-nav button[aria-current='page'] {
+  font-weight: 500;
+}
+/* Editorial Korean: serif light for display lines */
+.pb-title,
+.eh-lede {
+  font-family: var(--font-serif-ko);
+  font-weight: 300;
+  letter-spacing: 0 !important;
+}
+.pb-title {
+  font-size: clamp(30px, 3.8vw, 56px);
+  line-height: 1.25;
+}
+.eh-lede {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.75;
+}
+.pb-desc {
+  font-weight: 300;
 }
