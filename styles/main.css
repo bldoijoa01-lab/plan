@@ -5397,3 +5397,138 @@ th {
   text-transform: uppercase;
   color: var(--mute);
 }
+
+/* ==========================================================================
+   Refinement pass 4 — KPI strip fix (no grey band, no awkward wraps)
+   ========================================================================== */
+.home-kpi-strip {
+  gap: 0;
+  padding: 0;
+  margin-top: 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.home-kpi {
+  background: transparent;
+  padding: 16px 18px 18px;
+  gap: 8px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 -1px -1px 0;
+}
+.home-kpi b {
+  display: block;
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.home-kpi b small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+.home-kpi b:not(.mono) {
+  white-space: normal;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.45;
+}
+.home-kpi-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 600px) {
+  .home-kpi-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.home-kpi {
+  padding: 14px 14px 16px;
+}
+.home-kpi b {
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+
+/* ---- Pass 4b: matrix quadrants, hub tiles & favourites go quiet ---- */
+.mx-quad,
+.mx-quad.mx-bad,
+.mx-quad.mx-ok,
+.mx-quad.mx-warn,
+.mx-quad.mx-mute {
+  background: var(--card);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-top-width: 1px;
+}
+.mx-quad.mx-bad { border-top: 2px solid var(--bad); }
+.mx-quad.mx-ok { border-top: 2px solid var(--ok); }
+.mx-quad.mx-warn { border-top: 2px solid var(--carry); }
+.mx-quad.mx-mute { border-top: 2px solid var(--mute); }
+.mx-quad.drag-over {
+  border-color: var(--acc-tan);
+  box-shadow: none;
+  background: var(--acc-soft);
+}
+.mx-item {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  box-shadow: none;
+}
+.mx-item:hover {
+  border-color: var(--acc-tan);
+}
+.mx-empty {
+  border: 1px dashed var(--line-outer);
+  border-radius: var(--r-s);
+  background: transparent;
+}
+.mx-qhead b,
+.mx-qhead strong {
+  font-weight: 500;
+}
+
+/* Hub workspace tiles: outline + icon, no pastel fills */
+[class^='bk-'],
+[class*=' bk-'] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--line-outer);
+  border-radius: var(--r-s);
+  box-shadow: none;
+  transition: border-color 0.35s var(--ease-q), background-color 0.35s var(--ease-q);
+}
+a[class*='bk-']:hover,
+.hub-mini-tile:hover {
+  border-color: var(--acc-tan);
+  background: var(--acc-soft) !important;
+}
+
+/* Favourites */
+.hub-doc-row,
+.hub-bm-row {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+}
+.hub-doc-row.is-starred,
+.hub-bm-row.is-starred {
+  background: transparent;
+  border-color: var(--line);
+  border-left: 2px solid var(--acc-tan);
+}
+.hub-star-btn.on {
+  background: var(--acc-soft);
+  border-color: var(--acc-tan);
+  color: var(--acc-tan);
+  box-shadow: none;
+}
+.hub-star-btn:hover {
+  border-color: var(--acc-tan);
+}
