@@ -182,7 +182,7 @@ function closeCardHtml(state) {
   let h = `
     <div class="card glass-accent">
       <div class="row">
-        <b class="card-title">🌙 오늘 마무리</b>
+        <b class="card-title">오늘 마무리</b>
         <span class="sp"></span>
         <button type="button" class="btn sm" data-act="cno">닫기</button>
       </div>
@@ -401,9 +401,9 @@ export function renderHome(state) {
             </div>
           </div>
           <div class="home-hero-actions">
-            <button type="button" class="btn pri" data-act="goto" data-d="${esc(REAL)}" data-v2="today">📅 오늘 학습 시작</button>
-            <button type="button" class="btn" data-v="matrix">🧭 매트릭스 열기</button>
-            <button type="button" class="btn" data-act="close">🌙 오늘 마무리</button>
+            <button type="button" class="btn pri" data-act="goto" data-d="${esc(REAL)}" data-v2="today">오늘 학습 시작</button>
+            <button type="button" class="btn" data-v="matrix">매트릭스 열기</button>
+            <button type="button" class="btn" data-act="close">오늘 마무리</button>
           </div>
         </div>
         ${gaugeHtml(REAL, plans, cfg)}
@@ -443,7 +443,7 @@ export function renderHome(state) {
         </div>
         <div class="home-week-mini">
           <div class="row wrap-row">
-            <b class="card-title-sm">📊 이번주 부하 흐름 (월~일)</b>
+            <b class="card-title-sm">이번주 부하 흐름 (월~일)</b>
             <span class="sp"></span>
             <span class="mono note">${Math.round(weekD)}/${Math.round(weekT)}P · ${weekPct}%</span>
           </div>
@@ -491,7 +491,7 @@ export function renderHome(state) {
     <div class="home-grid">
       <div class="card glass-tint-coral">
         <div class="row wrap-row">
-          <b class="card-title-md">🔥 지금 바로 할 일 · Q1</b>
+          <b class="card-title-md">지금 바로 할 일 · Q1</b>
           <span class="sp"></span>
           <span class="tag ${quads.q1.length ? 'b' : ''}">${quads.q1.length}개</span>
         </div>
@@ -554,7 +554,7 @@ export function renderHome(state) {
 
       <div class="card glass-tint-indigo">
         <div class="row wrap-row">
-          <b class="card-title-md">📚 오늘 과목별 진행 현황</b>
+          <b class="card-title-md">오늘 과목별 진행 현황</b>
           <span class="sp"></span>
           <span class="tag">${todayItems.length}줄 · ${remainCnt}건 남음</span>
         </div>
@@ -674,9 +674,9 @@ export function renderHome(state) {
 
       <div class="card glass-tint-teal">
         <div class="row wrap-row">
-          <b class="card-title-md">🔗 빠른 워크스페이스 &amp; 즐겨찾기</b>
+          <b class="card-title-md">빠른 워크스페이스 &amp; 즐겨찾기</b>
           <span class="sp"></span>
-          <button type="button" class="btn sm" data-act="go-hub">📂 문서 목록 · 즐겨찾기 설정 →</button>
+          <button type="button" class="btn sm" data-act="go-hub">문서 목록 · 즐겨찾기 설정 →</button>
         </div>
         <div class="hub-mini-apps">
           ${QUICK_APPS.map(
@@ -740,7 +740,7 @@ export function renderToday(state) {
         <span class="sp"></span>
         ${
           cur === REAL && !closing
-            ? '<button type="button" class="btn sm pri" data-act="close">🌙 오늘은 여기까지</button>'
+            ? '<button type="button" class="btn sm pri" data-act="close">오늘은 여기까지</button>'
             : ''
         }
       </div>
@@ -886,10 +886,10 @@ export function renderToday(state) {
               <div class="seg" style="margin:10px 0 8px">
                 <button type="button" class="btn sm ${
                   addKind === 'book' ? 'pri' : ''
-                }" data-act="addkind" data-k="book">📚 교재 진도</button>
+                }" data-act="addkind" data-k="book">교재 진도</button>
                 <button type="button" class="btn sm ${
                   addKind === 'todo' ? 'pri' : ''
-                }" data-act="addkind" data-k="todo">📌 일반 할 일 (세특·수행)</button>
+                }" data-act="addkind" data-k="todo">일반 할 일 (세특·수행)</button>
               </div>
               ${
                 addKind === 'book'
@@ -962,7 +962,7 @@ export function renderToday(state) {
     (e) => e.startDate <= cur && cur <= e.endDate
   );
   const gcalSideCard = gcalToday.length
-    ? `<div class="card"><b class="card-title-sm">📅 구글 캘린더 일정</b>${gcalToday
+    ? `<div class="card"><b class="card-title-sm">구글 캘린더 일정</b>${gcalToday
         .sort((a, b) => (b.allDay ? 1 : 0) - (a.allDay ? 1 : 0) || String(a.time).localeCompare(String(b.time)))
         .map(
           (e) => `<div class="gev-row" style="--gc:${e.color}"><span class="mono note">${
@@ -1428,7 +1428,7 @@ function gcalBarHtml(state) {
   if (!g.clientId) {
     return `
       <div class="gcal-bar">
-        <b>📅 구글 캘린더 일정 통합</b>
+        <b>구글 캘린더 일정 통합</b>
         <span class="note">Google Cloud에서 만든 OAuth 클라이언트 ID를 한 번만 등록하면 월간 캘린더에 구글 일정이 표시돼요.</span>
         <button type="button" class="btn sm pri" data-act="gcal-setup-tog">${state.gcalSetupOpen ? '설정 닫기' : '설정하기'}</button>
       </div>
@@ -1436,7 +1436,7 @@ function gcalBarHtml(state) {
   }
   return `
     <div class="gcal-bar">
-      <b>📅 구글 캘린더</b>
+      <b>구글 캘린더</b>
       <span class="note">${
         state.gcalLoading
           ? '불러오는 중...'
@@ -1449,8 +1449,8 @@ function gcalBarHtml(state) {
       <span class="sp"></span>
       ${
         connected
-          ? '<button type="button" class="btn sm" data-act="gcal-refresh">🔄 새로고침</button>'
-          : '<button type="button" class="btn sm pri" data-act="gcal-connect">🔗 Google 캘린더 연결</button>'
+          ? '<button type="button" class="btn sm" data-act="gcal-refresh">새로고침</button>'
+          : '<button type="button" class="btn sm pri" data-act="gcal-connect">Google 캘린더 연결</button>'
       }
       <button type="button" class="btn sm" data-act="gcal-setup-tog">⚙️</button>
     </div>
@@ -1581,7 +1581,7 @@ export function renderBooksView(state) {
   const filterCard = `
     <div class="card">
       <div class="row wrap-row">
-        <b class="card-title-md">📖 교재별 진도 필터</b>
+        <b class="card-title-md">교재별 진도 필터</b>
         <span class="sp"></span>
         <span class="note">교재를 고르면 날짜별 세부 진도를 모아 볼 수 있어요.</span>
       </div>
@@ -1594,7 +1594,7 @@ export function renderBooksView(state) {
   const subjSummaryCard = `
     <div class="card glass-tint-indigo">
       <div class="row wrap-row">
-        <b class="card-title-md">📈 전체 누적 진행 현황</b>
+        <b class="card-title-md">전체 누적 진행 현황</b>
         <span class="sp"></span>
         <span class="mono note">${fmt(doneP)}P / ${fmt(totalP)}P · ${totalPct}%</span>
       </div>
@@ -2017,7 +2017,7 @@ export function renderCalDayModal(state) {
             gcalEvents.length
               ? `
                 <div class="calpop-sec">
-                  <div class="calpop-sec-h">📅 Google 캘린더 일정 (${gcalEvents.length})</div>
+                  <div class="calpop-sec-h">Google 캘린더 일정 (${gcalEvents.length})</div>
                   ${gcalEvents
                     .map(
                       (ev) => `
@@ -2058,7 +2058,7 @@ export function renderCalDayModal(state) {
           }
 
           <div class="calpop-sec">
-            <div class="calpop-sec-h">📚 공부 계획 (${filteredItems.length}${
+            <div class="calpop-sec-h">공부 계획 (${filteredItems.length}${
               selB && selB.size && filteredItems.length !== all.length
                 ? ` / 전체 ${all.length}`
                 : ''
@@ -2103,7 +2103,7 @@ export function renderCalDayModal(state) {
             dayLog && (dayLog.hours || dayLog.feel || dayLog.note)
               ? `
                 <div class="calpop-sec">
-                  <div class="calpop-sec-h">📝 일일 기록</div>
+                  <div class="calpop-sec-h">일일 기록</div>
                   <div class="modal-row">
                     <div class="note">
                       ${dayLog.hours ? `공부 시간 ${dayLog.hours}h` : ''}
@@ -2169,7 +2169,7 @@ export function renderMoveCalModal(state) {
     <div class="modal-backdrop" data-act="movepopbg">
       <div class="modal-card move-cal-modal" role="dialog" aria-modal="true" aria-label="월간 달력으로 계획 이동">
         <div class="row wrap-row">
-          <b class="modal-title">📅 계획 이동 (월간 달력)</b>
+          <b class="modal-title">계획 이동 (월간 달력)</b>
           <span class="sp"></span>
           <button type="button" class="btn sm" data-act="movepopclose">닫기</button>
         </div>

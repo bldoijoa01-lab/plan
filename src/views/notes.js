@@ -17,9 +17,9 @@ export const NOTE_TEMPLATES = {
 };
 
 const TENANT_PRESETS = [
-  { id: 'consumers', label: '👤 개인 계정 전용 (consumers · 추천)' },
-  { id: 'common', label: '🌐 개인+학교 공통 (common)' },
-  { id: 'organizations', label: '🏫 학교·직장 전용 (organizations)' },
+  { id: 'consumers', label: '개인 계정 전용 (consumers · 추천)' },
+  { id: 'common', label: '개인+학교 공통 (common)' },
+  { id: 'organizations', label: '학교·직장 전용 (organizations)' },
 ];
 
 export function extractCheckLines(content) {
@@ -97,10 +97,10 @@ function renderConnectPanel({
       </div>
 
       <div class="on-trouble-box">
-        <b>💡 Microsoft 로그인 오류 (<code>AADSTS700016</code>) 해결 안내</b>
+        <b>Microsoft 로그인 오류 (<code>AADSTS700016</code>) 해결 안내</b>
         <div class="note" style="margin-top:4px;line-height:1.55">
           • <b>원인</b>: Azure 앱이 <b>개인 계정 전용</b>(또는 다른 디렉터리)으로 등록된 상태에서 브라우저에 로그인된 <b>학교·기관 Microsoft 계정</b>으로 접속하면 해당 학교 디렉터리(<code>821ada1a-...</code>)에서 앱을 찾지 못해 거부됩니다.<br>
-          • <b>해결 1 (가장 빠름)</b>: 아래 <b>👤 개인 계정 전용 (consumers)</b> 버튼을 눌러 <code>@outlook.com</code> / <code>@naver.com</code> / <code>@gmail.com</code> 같은 <b>개인 Microsoft 계정</b>으로 로그인하세요.<br>
+          • <b>해결 1 (가장 빠름)</b>: 아래 <b>개인 계정 전용 (consumers)</b> 버튼을 눌러 <code>@outlook.com</code> / <code>@naver.com</code> / <code>@gmail.com</code> 같은 <b>개인 Microsoft 계정</b>으로 로그인하세요.<br>
           • <b>해결 2 (학교 계정 사용)</b>: Entra 앱 등록 → <b>매니페스트(Manifest)</b>에서 <code>"signInAudience"</code>를 <code>"AzureADandPersonalMicrosoftAccount"</code>로 바꾸거나 학교 테넌트에 앱을 등록하세요.
         </div>
       </div>
@@ -108,10 +108,10 @@ function renderConnectPanel({
       <div class="seg" style="margin:10px 0">
         <button type="button" class="btn sm ${
           authTab === 'pkce' ? 'pri' : ''
-        }" data-act="on-auth-tab" data-tab="pkce">🔐 Microsoft 계정 로그인 (PKCE)</button>
+        }" data-act="on-auth-tab" data-tab="pkce">Microsoft 계정 로그인 (PKCE)</button>
         <button type="button" class="btn sm ${
           authTab === 'token' ? 'pri' : ''
-        }" data-act="on-auth-tab" data-tab="token">🔑 빠른 토큰 연결 (Graph Explorer)</button>
+        }" data-act="on-auth-tab" data-tab="token">빠른 토큰 연결 (Graph Explorer)</button>
       </div>
 
       ${
@@ -138,7 +138,7 @@ function renderConnectPanel({
             <input type="text" id="on-tenant" placeholder="테넌트 (consumers / common)" value="${esc(
               tenantVal
             )}" style="width:150px" title="개인 계정 전용: consumers / 공통: common / 조직: organizations">
-            <button type="button" class="btn sm pri" data-act="on-pkce-consumers">👤 개인 계정 전용(consumers)으로 바로 로그인</button>
+            <button type="button" class="btn sm pri" data-act="on-pkce-consumers">개인 계정 전용(consumers)으로 바로 로그인</button>
             <button type="button" class="btn sm" data-act="on-pkce-login">입력값대로 로그인</button>
           </div>
           <div class="row wrap-row" style="margin-top:8px">
@@ -206,7 +206,7 @@ function renderConnectPanel({
                     )}</option>`
               }
             </select>
-            <button type="button" class="btn sm" data-act="on-load-containers">🔄 목록 새로고침</button>
+            <button type="button" class="btn sm" data-act="on-load-containers">목록 새로고침</button>
             <button type="button" class="btn sm" data-act="on-create-sec">+ 새 섹션 만들기</button>
           </div>
           <div class="row wrap-row" style="margin-top:8px">
@@ -251,8 +251,8 @@ function renderSplitEditorView({
 
         <div class="chips" style="margin:10px 0 8px">
           <button type="button" class="chip ${filterSubj === 'all' ? 'on' : ''}" data-act="note-filter" data-f="all">전체</button>
-          <button type="button" class="chip ${filterSubj === 'pinned' ? 'on' : ''}" data-act="note-filter" data-f="pinned">📌 고정</button>
-          <button type="button" class="chip ${filterSubj === 'date' ? 'on' : ''}" data-act="note-filter" data-f="date">📅 ${esc(shortDate(state.cur))}</button>
+          <button type="button" class="chip ${filterSubj === 'pinned' ? 'on' : ''}" data-act="note-filter" data-f="pinned">고정</button>
+          <button type="button" class="chip ${filterSubj === 'date' ? 'on' : ''}" data-act="note-filter" data-f="date">${esc(shortDate(state.cur))}</button>
           ${NOTE_SUBJECTS.map(
             (s) =>
               `<button type="button" class="chip ${filterSubj === s ? 'on' : ''}" data-act="note-filter" data-f="${esc(s)}">${esc(s)}</button>`
@@ -356,12 +356,12 @@ function renderSplitEditorView({
           <div class="row wrap-row" style="margin-top:14px">
             <button type="button" class="btn pri" data-act="note-save" data-id="${esc(
               activeNote.id
-            )}">💾 저장${isConnected ? ' & OneNote 동기화' : ''}</button>
+            )}">저장${isConnected ? ' & OneNote 동기화' : ''}</button>
             ${
               isConnected
                 ? `<button type="button" class="btn" data-act="note-push-one" data-id="${esc(
                     activeNote.id
-                  )}">📤 이 메모만 즉시 OneNote로 전송</button>`
+                  )}">이 메모만 즉시 OneNote로 전송</button>`
                 : ''
             }
             <span class="sp"></span>
@@ -369,12 +369,12 @@ function renderSplitEditorView({
               webHref && webHref !== '#'
                 ? `<a class="btn sm" href="${esc(
                     webHref
-                  )}" target="_blank" rel="noopener noreferrer">🌐 OneNote 웹에서 열기 ↗</a>`
+                  )}" target="_blank" rel="noopener noreferrer">OneNote 웹에서 열기 ↗</a>`
                 : ''
             }
             ${
               clientHref
-                ? `<a class="btn sm" href="${esc(clientHref)}">🟣 OneNote 앱에서 열기</a>`
+                ? `<a class="btn sm" href="${esc(clientHref)}">OneNote 앱에서 열기</a>`
                 : ''
             }
           </div>
@@ -451,7 +451,7 @@ export function renderNotesView(state) {
       <div class="row wrap-row">
         <div class="on-hero-title">
           <div class="row wrap-row">
-            <b class="card-title-md">📓 Microsoft OneNote 양방향 메모장</b>
+            <b class="card-title-md">Microsoft OneNote 양방향 메모장</b>
             ${
               isConnected
                 ? `<span class="tag note-on-tag">🟣 OneNote 양방향 연결됨 · ${esc(
@@ -528,7 +528,7 @@ export function renderTodayNoteWidget(state) {
   return `
     <div class="card glass-tint-purple">
       <div class="row wrap-row">
-        <b class="card-title-sm">📓 ${esc(lab(targetDate))} 원노트 빠른 메모</b>
+        <b class="card-title-sm">${esc(lab(targetDate))} 원노트 빠른 메모</b>
         <span class="sp"></span>
         ${
           isConnected
@@ -562,7 +562,7 @@ export function renderTodayNoteWidget(state) {
       <div class="row" style="margin-top:10px">
         <span class="note mono">전체 메모 ${notesState.items.length}개</span>
         <span class="sp"></span>
-        <button type="button" class="btn sm" data-v="notes">📓 메모 전체 열기</button>
+        <button type="button" class="btn sm" data-v="notes">메모 전체 열기</button>
       </div>
     </div>
   `;

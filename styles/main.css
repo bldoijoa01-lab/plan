@@ -4251,3 +4251,256 @@ h3,
 .mx-q4 {
   border-top: 2px solid var(--mute);
 }
+
+/* ==========================================================================
+   Quiet Layer — calm, flat, hairline (reference: studio-portfolio feel)
+   Rules: no emoji chrome, mono micro-labels, underline nav, flat surfaces,
+   one easing curve, generous whitespace.
+   ========================================================================== */
+
+:root {
+  --ease-q: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --r-s: 2px;
+  --r-m: 6px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  padding-top: 8px;
+}
+
+/* Brand */
+.brand-logo {
+  border-radius: var(--r-s);
+  box-shadow: none;
+  background: transparent;
+  color: var(--acc-tan);
+  border: 1px solid var(--line-outer);
+}
+.brand-text strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.brand-text small {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Navigation: text + hairline underline instead of filled pills */
+.top-nav button,
+.sub-nav button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 4px;
+  margin: 0 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--mute);
+  position: relative;
+  box-shadow: none;
+}
+.top-nav button::after,
+.sub-nav button::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-q);
+}
+.top-nav button:hover,
+.sub-nav button:hover {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+}
+.top-nav button:hover::after,
+.sub-nav button:hover::after {
+  transform: scaleX(0.4);
+}
+.top-nav button.on,
+.top-nav button[aria-current='page'],
+.sub-nav button.on,
+.sub-nav button[aria-current='page'] {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.top-nav button.on::after,
+.top-nav button[aria-current='page']::after,
+.sub-nav button.on::after,
+.sub-nav button[aria-current='page']::after {
+  transform: scaleX(1);
+  background: var(--acc-tan);
+}
+.subnav-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Flat surfaces, hairline borders */
+.card,
+.sync-banner,
+.ddc,
+.home-kpi-strip,
+.mx-quad {
+  box-shadow: none;
+  border-radius: var(--r-m);
+}
+.card:hover {
+  box-shadow: none;
+  border-color: var(--line-outer);
+}
+.ddc,
+.home-kpi-strip {
+  border-radius: var(--r-s);
+}
+.today-main > .card:first-child,
+.today-side > .card:first-child,
+.subj-grid > .card,
+.cc.today,
+.wcol.today {
+  border-top-width: 1px;
+}
+.card-title,
+.card-title-md,
+.card-title-sm {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* Overdue / warning card: quiet, hairline accent instead of tinted fill */
+.card.glass-warn,
+.glass-warn {
+  background: var(--card);
+  background-image: none;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--carry);
+}
+.home-ddays .ddc {
+  border-radius: var(--r-s);
+  background-image: none;
+}
+
+/* Sliding nav indicator becomes a hairline underline */
+nav[data-pill='ready']::before {
+  height: 1px;
+  border-radius: 0;
+  background: var(--acc-tan);
+  box-shadow: none;
+  transform: translate3d(var(--pill-x, 0px), calc(var(--pill-y, 0px) + var(--pill-h, 0px) - 3px), 0);
+  transition: transform 0.5s var(--ease-q), width 0.5s var(--ease-q);
+}
+nav[data-pill='ready'] button.on,
+nav[data-pill='ready'] button.on:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.top-nav button.on::after,
+.top-nav button[aria-current='page']::after,
+.sub-nav button.on::after,
+.sub-nav button[aria-current='page']::after {
+  transform: scaleX(0);
+}
+.sec-crumb {
+  border-radius: var(--r-s);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Pills & tags: outline only */
+.chip,
+.btn,
+.mini-pill,
+.tag,
+.bdg {
+  box-shadow: none;
+}
+.mini-pill,
+.tag,
+.bdg {
+  background: transparent;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.btn {
+  transition: background-color 0.35s var(--ease-q), color 0.35s var(--ease-q),
+    border-color 0.35s var(--ease-q);
+}
+.btn:active {
+  transform: none;
+}
+
+/* Mono micro-labels */
+.home-kpi span,
+.ddc span,
+.calpop-sec-h {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Banners: hairline instead of heavy bars */
+.sync-banner {
+  border-left-width: 2px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--warn);
+}
+
+/* Entrance: slow, quiet fade-up */
+@keyframes q-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#app > * {
+  animation: q-rise 0.7s var(--ease-q) both;
+}
+#app > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+#app > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #app > * {
+    animation: none;
+  }
+  .top-nav button::after,
+  .sub-nav button::after {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-nav button,
+  .sub-nav button {
+    margin: 0;
+    padding: 8px 2px;
+  }
+}

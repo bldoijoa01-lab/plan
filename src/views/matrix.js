@@ -20,7 +20,7 @@ export function renderMatrix(state) {
     <div class="card">
       <div class="row wrap-row">
         <div>
-          <b class="card-title-md">🧭 아이젠하워 매트릭스</b>
+          <b class="card-title-md">아이젠하워 매트릭스</b>
           <div class="note">
             오늘(${lab(REAL)}) 할 일 총 <b>${totalActive}개</b> ·
             긴급 기준: 이월·마감 ${rules.urgentDays}일 이내 / 시험 ${rules.examUrgentDays}일 이내

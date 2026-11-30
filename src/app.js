@@ -69,43 +69,43 @@ const $ = (s) => document.querySelector(s);
 const SECTION_ORDER = ['home', 'study', 'schedule', 'settings'];
 const NAV_SECTIONS = {
   home: {
-    label: '🏠 홈',
+    label: '홈',
     title: '홈 대시보드',
     desc: '오늘의 학습 진도, 긴급 할 일, 주요 일정을 한눈에 확인하세요.',
     items: [
-      ['home', '🏠 종합 대시보드'],
-      ['today', '📅 오늘 할 일'],
-      ['matrix', '🧭 긴급 매트릭스'],
+      ['home', '종합 대시보드'],
+      ['today', '오늘 할 일'],
+      ['matrix', '긴급 매트릭스'],
     ],
   },
   study: {
-    label: '📚 학습',
+    label: '학습',
     title: '학습 관리',
     desc: '과목별 일일 공부 계획과 주간 부하율, 교재별 진도를 관리합니다.',
     items: [
-      ['today', '📅 오늘 학습'],
-      ['week', '📊 주간 현황'],
-      ['books', '📖 교재·기록 분석'],
+      ['today', '오늘 학습'],
+      ['week', '주간 현황'],
+      ['books', '교재·기록 분석'],
     ],
   },
   schedule: {
-    label: '🗓️ 일정',
+    label: '일정',
     title: '일정 · 매트릭스 · 허브',
     desc: '월간 계획표와 아이젠하워 우선순위, 구글 캘린더·문서를 연결합니다.',
     items: [
-      ['all', '🗓️ 월간 캘린더'],
-      ['matrix', '🧭 아이젠하워 매트릭스'],
-      ['hub', '🔗 캘린더·문서 허브'],
+      ['all', '월간 캘린더'],
+      ['matrix', '아이젠하워 매트릭스'],
+      ['hub', '캘린더·문서 허브'],
     ],
   },
   settings: {
-    label: '⚙️ 설정',
+    label: '설정',
     title: '환경설정 · 데이터',
     desc: '교재별 부하 가중치, 이월·매트릭스 규칙, 클라우드 백업을 설정합니다.',
     items: [
-      ['set', '⚖️ 학습·부하 규칙'],
-      ['set-matrix', '🎯 D-day·매트릭스 규칙'],
-      ['set-sync', '☁️ 연동·백업 관리'],
+      ['set', '학습·부하 규칙'],
+      ['set-matrix', 'D-day·매트릭스 규칙'],
+      ['set-sync', '연동·백업 관리'],
     ],
   },
 };
@@ -409,7 +409,7 @@ function renderSyncBanner() {
   el.innerHTML = `
     <div class="sync-banner" role="alert">
       <div class="sync-banner-msg">
-        <b>⚠️ ${title}${countTxt}</b>
+        <b>${title}${countTxt}</b>
         <span>${esc(detail)}</span>
       </div>
       <div class="sync-banner-btns">
@@ -476,7 +476,7 @@ function renderAuditBanner() {
   el.innerHTML = `
     <div class="sync-banner" role="alert">
       <div class="sync-banner-msg">
-        <b>⚠️ 교재 범위 중복·누락 감지</b>
+        <b>교재 범위 중복·누락 감지</b>
         <span style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:4px">${lines}</span>
       </div>
       <div class="sync-banner-btns">
@@ -498,7 +498,7 @@ function renderUpdateBanner() {
   el.innerHTML = `
     <div class="sync-banner" role="status">
       <div class="sync-banner-msg">
-        <b>✨ 새 업데이트가 있어요</b>
+        <b>새 업데이트가 있어요</b>
         <span>최신 변경사항을 적용하려면 페이지를 새로고침해 주세요.</span>
       </div>
       <div class="sync-banner-btns">
@@ -532,7 +532,7 @@ async function checkForAppUpdate(force = false) {
 function renderAuthCard() {
   return `
     <div class="card auth-card">
-      <b class="card-title-md">🔐 접속 토큰 입력</b>
+      <b class="card-title-md">접속 토큰 입력</b>
       <div class="note" style="margin:6px 0 12px">
         Cloudflare Worker 저장소 연결을 위해 웹앱 접속 토큰을 한 번 입력해 주세요. 토큰은 이 브라우저에만 저장됩니다.
       </div>

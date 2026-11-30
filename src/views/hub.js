@@ -181,7 +181,7 @@ export function renderHub(state) {
     <div class="hub-main-grid">
       <div class="card">
         <div class="row wrap-row">
-          <b class="card-title-md">📅 내 구글 캘린더</b>
+          <b class="card-title-md">내 구글 캘린더</b>
           <span class="sp"></span>
           <div class="chips" style="margin:0">
             ${[
@@ -242,7 +242,7 @@ export function renderHub(state) {
 
       <div class="card">
         <div class="row wrap-row">
-          <b class="card-title-md">📚 문서 허브 &amp; 즐겨찾기 설정</b>
+          <b class="card-title-md">문서 허브 &amp; 즐겨찾기 설정</b>
           <span class="sp"></span>
           <button type="button" class="btn sm pri" data-act="hubaddtog">${
             hubAdding || editingItem ? '닫기' : '+ 새 문서 등록'
@@ -299,7 +299,7 @@ export function renderHub(state) {
         }
 
         <div class="hub-sec-head" style="margin-top:14px">
-          <b>⭐ 즐겨찾기 설정된 문서 (${starredItems.length})</b>
+          <b>즐겨찾기 설정된 문서 (${starredItems.length})</b>
           <span class="note">홈 대시보드에도 연동</span>
         </div>
 
@@ -340,7 +340,7 @@ export function renderHub(state) {
         </div>
 
         <div class="hub-sec-head" style="margin-top:20px">
-          <b>📂 전체 문서 목록 (${filteredDocs.length} / ${catalog.length})</b>
+          <b>전체 문서 목록 (${filteredDocs.length} / ${catalog.length})</b>
           <span class="note">☆ 클릭해 즐겨찾기 설정 · 제목 클릭해 열기</span>
         </div>
 
